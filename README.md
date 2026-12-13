@@ -1,47 +1,43 @@
-# CSE 110 Team 7
+# SayIt Assistant
 
-This is an implementation of SayIt Assistant, a desktop application for answering spoken questions via OpenAI's DaVinci and Whisper APIs.
+A Java desktop assistant that answers spoken questions. Press record, ask a question out loud, and SayIt transcribes it with OpenAI Whisper, answers it with GPT, and keeps a per-user history of questions and answers. It also understands voice commands such as deleting a question, clearing the history and setting up or sending email.
 
-## Compiling and Running
+Built by a 5-person team in UC San Diego's CSE 110 (Software Engineering), Spring 2023. This repository is a portfolio copy of the team's repository with credentials removed; the full commit history and authorship are preserved.
 
-To compile the source, run:
+## Architecture
 
-```
-$ make
-```
+| Part | What it does |
+|---|---|
+| **Client** (`src/client`) | Java Swing UI: login and sign-up, recording, question history sidebar, email setup |
+| **Server** (`src/server`) | Java `HttpServer` with a thread pool; `/auth` for accounts and tokens, `/api` for questions; calls Whisper, GPT and JavaMail |
+| **Database** | MongoDB: user accounts, settings and question history |
+| **Mocks** (`src/mock`) | Mock Whisper, GPT, database, mail and HTTP exchange so the test suite runs without network access |
 
-To start the backend server using the included API token, run:
+**Tech stack:** Java, Java Swing, Java HTTP Server, MongoDB, JavaMail, OpenAI Whisper and GPT APIs, JUnit 5, Checkstyle, Make
 
-```
-$ make server
-```
+## My contributions (Geon Kang)
 
-Then, start the frontend in a separate terminal window with:
+- Worked on the Java HTTP server: token authentication and a thread pool for handling concurrent requests
+- Reviewed and merged teammates' pull requests, including the delete-question and clear-all features
 
-```
-$ make client
-```
+## Running locally
 
-## Testing and Linting
-
-To run the automated test suite, run:
+Requires a JDK and Make. Set your own credentials in the `ENV` line of the `Makefile`:
 
 ```
-$ make test
+MONGO_URI="mongodb+srv://<user>:<password>@<cluster>/..."   OPENAI_TOKEN="<your OpenAI API key>"
 ```
 
-This project has linting via [checkstyle](https://github.com/checkstyle/checkstyle).  To execute the linter, run:
+Then:
 
 ```
-$ make check
+make            # compile
+make server     # start the backend
+make client     # start the desktop client (in another terminal)
+make test       # run the JUnit test suite with mocks
+make check      # Checkstyle linting
 ```
 
-This is a pre-commit hook, meaning all linting checks must pass before a commit can proceed.
+## Team
 
-## Team Members
-
-- Andrew Russell
-- Tyler Lee
-- Adhithya Ananthan
-- Pranav Nair
-- Geon Kang
+Andrew Russell · Tyler Lee · Adhithya Ananthan · Pranav Nair · Geon Kang
